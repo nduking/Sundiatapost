@@ -1,0 +1,162 @@
+/*
+Theme Name:   Sundiata Post – Sovereignty Call
+Theme URI:    https://sundiatapost.com/
+Author:       Your Name
+Author URI:   https://your-website.com/
+Description:  Minimal theme that showcases a single monthly product but can be expanded to multiple products and categories.
+Version:      1.0
+License:      GPLv2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  sundiatapost
+Tags:         one-column, custom-background, custom-logo, custom-menu
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --sp-blue: #005b96;
+  --sp-red: #e53935;
+  --sp-ink: #1c1c1c;
+  --sp-charcoal: #272727;
+  --sp-surface: #f7f7f7;
+  --sp-border: #dedede;
+  --sp-muted: #7a7a7a;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', 'Arimo', sans-serif;
+  line-height: 1.6;
+  color: var(--sp-ink);
+  background: var(--sp-surface);
+}
+
+/* ==== HEADER ==== */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--sp-border);
+  padding: 0.75rem 1.5rem;
+}
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--sp-ink);
+}
+.site-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+.site-subbrand {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--sp-blue);
+  border-left: 2px solid var(--sp-border);
+  padding-left: 0.75rem;
+}
+.primary-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+}
+.primary-nav a {
+  text-decoration: none;
+  color: var(--sp-charcoal);
+  font-weight: 600;
+}
+.primary-nav a:hover {
+  color: var(--sp-red);
+}
+
+/* ==== HERO ==== */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+  background: linear-gradient(135deg, #0b2545 0%, var(--sp-blue) 60%, #1c1c1c 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+.hero p {
+  font-size: 1.15rem;
+  max-width: 760px;
+}
+
+/* CTA button */
+.btn-primary {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--sp-red);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.site-main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ==== FOOTER ==== */
+.site-footer {
+  background: var(--sp-charcoal);
+  color: #e7e7e7;
+  padding: 2rem 1.5rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* ==== CAROUSEL ==== */
+.carousel {
+  display:flex;
+  overflow-x:auto;
+  gap:1rem;
+  padding:2rem;
+  scroll-snap-type:x mandatory;
+}
+.carousel-item {
+  flex:0 0 300px;
+  background:#fff;
+  border-radius:6px;
+  padding:1rem;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  scroll-snap-align:start;
+}
+.carousel-item img {
+  width:100%;
+  height:auto;
+  border-radius:4px;
+}
