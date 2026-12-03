@@ -139,6 +139,88 @@ body {
   margin: 0.25rem 0;
 }
 
+/* ==== LANDING & ARCHIVE SECTIONS ==== */
+.nav-cta {
+  background: var(--sp-red);
+  color: #fff !important;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+}
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #dbeafe;
+}
+.hero-tagline {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.btn-secondary {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.sc-landing {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+.sc-section {
+  margin: 3rem 0;
+}
+.sc-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--sp-red);
+  margin-bottom: 0.35rem;
+}
+.sc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.sc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.sc-card {
+  background: #fff;
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.sc-card h2, .sc-card h3 {
+  margin-top: 0;
+  color: var(--sp-blue);
+}
+.sc-card h2 a, .sc-card h3 a {
+  color: var(--sp-blue);
+  text-decoration: none;
+}
+@media (max-width: 720px) {
+  .site-header-inner { flex-direction: column; align-items: flex-start; }
+  .primary-nav ul { flex-wrap: wrap; gap: 0.75rem; }
+  .hero h1 { font-size: 2.1rem; }
+}
+
 /* ==== CAROUSEL ==== */
 .carousel {
   display:flex;

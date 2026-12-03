@@ -28,6 +28,23 @@
 				'container'       => 'nav',
 				'container_class' => 'primary-nav',
 			) );
+		} else {
+			?>
+			<nav class="primary-nav" aria-label="Primary Navigation">
+				<ul>
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
+					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'product' ) ?: home_url( '/product/' ) ); ?>">Editions Archive</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/#founding-100' ) ); ?>">Founding 100</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Pricing</a></li>
+					<?php if ( is_user_logged_in() ) : ?>
+						<li><a href="<?php echo esc_url( home_url( '/profile/' ) ); ?>">My Account</a></li>
+					<?php else : ?>
+						<li><a href="<?php echo esc_url( home_url( '/login/' ) ); ?>">Login</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/signup/' ) ); ?>" class="nav-cta">Subscribe</a></li>
+					<?php endif; ?>
+				</ul>
+			</nav>
+			<?php
 		}
 		?>
 	</div>
