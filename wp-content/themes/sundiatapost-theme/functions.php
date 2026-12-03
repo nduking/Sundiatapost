@@ -10,6 +10,7 @@ function sundiatapost_theme_setup() {
     // Register navigation menu (optional)
     register_nav_menus( array(
         'primary' => __( 'Primary Menu', 'sundiatapost' ),
+        'footer'  => __( 'Footer Menu', 'sundiatapost' ),
     ) );
 }
 add_action( 'after_setup_theme', 'sundiatapost_theme_setup' );
@@ -126,11 +127,42 @@ function sundiatapost_get_featured_category_choices() {
 }
 
 // -------------------------------------------------
-// Enqueue main stylesheet
+// Sovereignty Call design: helpers, fonts, styles, scripts
 // -------------------------------------------------
+require_once get_template_directory() . '/inc/template-tags.php';
+require_once get_template_directory() . '/inc/pdf.php';
+
+function sundiatapost_design_setup() {
+    add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+    add_theme_support( 'responsive-embeds' ); // videos and other embeds scale to the column
+    add_theme_support( 'align-wide' );
+    add_image_size( 'sp-card', 960, 540, true );   // 16:9 post cards
+    add_image_size( 'sp-lead', 1600, 900, true );  // lead essay / article hero
+}
+add_action( 'after_setup_theme', 'sundiatapost_design_setup' );
+
 function sundiatapost_assets() {
-    wp_enqueue_style( 'sundiatapost-style', get_stylesheet_uri() );
+    // Version by file modification time so browsers fetch the new file whenever it changes.
+    $dir = get_template_directory();
+
+    // Bitter (headlines), Poppins (body/labels), Spline Sans Mono (meta), as in the design.
+    wp_enqueue_style(
+        'sundiatapost-fonts',
+        'https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap',
+        array(),
+        null
+    );
+    wp_enqueue_style( 'sundiatapost-style', get_stylesheet_uri(), array( 'sundiatapost-fonts' ), (string) filemtime( $dir . '/style.css' ) );
+    wp_enqueue_script( 'sundiatapost-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), (string) filemtime( $dir . '/assets/js/theme.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'sundiatapost_assets' );
 
-?>
+function sundiatapost_resource_hints( $urls, $relation ) {
+    if ( 'preconnect' === $relation ) {
+        $urls[] = 'https://fonts.googleapis.com';
+        $urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+    }
+    return $urls;
+}
+add_filter( 'wp_resource_hints', 'sundiatapost_resource_hints', 10, 2 );
+

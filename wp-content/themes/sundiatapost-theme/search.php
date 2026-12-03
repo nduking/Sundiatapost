@@ -1,32 +1,51 @@
 <?php
 /**
- * Search Results Template
+ * Search results.
+ *
+ * @package sundiatapost
  */
-get_header(); ?>
 
-<main class="site-main">
-	<header class="archive-header" style="margin-bottom:2rem;">
-		<span class="sc-kicker">Archive Search</span>
-		<h1>Search Results for: &ldquo;<?php echo esc_html( get_search_query() ); ?>&rdquo;</h1>
-		<?php get_search_form(); ?>
-	</header>
+get_header();
+?>
 
-	<?php if ( have_posts() ) : ?>
-		<div class="sc-grid-3">
-			<?php while ( have_posts() ) : the_post(); ?>
-				<article id="post-<?php the_ID(); ?>" <?php post_class( 'sc-card' ); ?>>
-					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-					<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 24 ) ); ?></p>
-					<a href="<?php the_permalink(); ?>" class="btn-primary">View</a>
-				</article>
-			<?php endwhile; ?>
+<main id="sp-main" class="sp-main">
+	<section class="sp-page-header">
+		<div class="sp-container sp-stack-md">
+			<div class="sp-stack-xs">
+				<span class="sp-kicker"><?php esc_html_e( 'Archive Search', 'sundiatapost' ); ?></span>
+				<h1 class="t-headline-lg t-balance">
+					<?php /* translators: %s: search terms */ echo esc_html( sprintf( __( 'Results for “%s”', 'sundiatapost' ), get_search_query() ) ); ?>
+				</h1>
+				<span class="t-mono-sm c-outline">
+					<?php /* translators: %d: number of results */ echo esc_html( sprintf( _n( '%d result', '%d results', (int) $wp_query->found_posts, 'sundiatapost' ), (int) $wp_query->found_posts ) ); ?>
+				</span>
+			</div>
+			<div class="sp-prose-width"><?php get_search_form(); ?></div>
 		</div>
-		<?php the_posts_pagination(); ?>
-	<?php else : ?>
-		<div class="sc-card">
-			<p>No matching editions or pages were found.</p>
-		</div>
-	<?php endif; ?>
+	</section>
+
+	<div class="sp-container sp-section sp-section--first sp-section--last">
+		<?php if ( have_posts() ) : ?>
+			<div class="sp-grid sp-grid--3">
+				<?php while ( have_posts() ) : the_post(); ?>
+					<?php
+					if ( in_array( get_post_type(), array( 'post', 'product' ), true ) ) {
+						get_template_part( 'template-parts/card-post', null, array( 'show_date' => true ) );
+					} else {
+						get_template_part( 'template-parts/card-brief' );
+					}
+					?>
+				<?php endwhile; ?>
+			</div>
+			<?php get_template_part( 'template-parts/pagination' ); ?>
+		<?php else : ?>
+			<div class="sp-card sp-empty">
+				<h2 class="t-title-lg"><?php esc_html_e( 'No matching essays or pages', 'sundiatapost' ); ?></h2>
+				<p class="t-body-md c-muted"><?php esc_html_e( 'Try different words, or browse the full archive.', 'sundiatapost' ); ?></p>
+				<a href="<?php echo esc_url( sp_editions_url() ); ?>" class="sp-link-arrow"><span><?php esc_html_e( 'Editions Archive', 'sundiatapost' ); ?></span><?php echo sp_icon( 'arrow_forward' ); ?></a>
+			</div>
+		<?php endif; ?>
+	</div>
 </main>
 
 <?php get_footer(); ?>
