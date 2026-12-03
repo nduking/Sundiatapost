@@ -1,0 +1,18 @@
+# Dev-only: rewrites the site URL for a temporary Cloudflare preview tunnel. Never deploy.
+wp-content/mu-plugins/local-preview-host.php
+
+# Logs: server paths and error details, regenerated locally.
+wp-content/debug.log
+*.log
+
+# Local secrets for docker-compose (copy .env.example to .env).
+.env
+
+# The PressPaywall plugin has its own repository (github.com/nduking/Paywall).
+wp-content/plugins/Paywall/
+
+# Dev-only: preview geo-pricing on localhost (?geo=US / ?geo=off).
+wp-content/mu-plugins/local-geo-preview.php
+
+# Media uploads and generated caches (PDF font metrics) live on the server, not in git.
+wp-content/uploads/
