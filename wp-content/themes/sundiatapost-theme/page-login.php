@@ -91,4 +91,4 @@ $sp_msg    = isset( $_GET['ap_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['
 	</div>
 </main>
 
-<?php get_footer( null, array( 'variant' => 'auth' ) ); ?>
+<?php get_footer(); ?>
