@@ -7,7 +7,7 @@
  * @package sundiatapost
  */
 
-get_header( null, array( 'variant' => 'auth' ) );
+get_header();
 
 $sp_action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
 $sp_error  = isset( $_GET['ap_error'] ) ? sanitize_text_field( wp_unslash( $_GET['ap_error'] ) ) : '';
