@@ -1,0 +1,55 @@
+/*
+ * Site footer on wp-login.php. Self-contained copy of the footer rules in style.css
+ * (section 7), scoped to body.login so the login form keeps WordPress's own styles.
+ * Keep the two in step if the footer design changes.
+ */
+body.login {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.login #login { flex: 1 0 auto; }
+
+body.login .sp-footer {
+  margin-top: 48px;
+  background: #D82E20;
+  color: #FFFFFF;
+  border-radius: 0 0 16px 16px;
+}
+body.login .sp-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) { body.login .sp-container { padding-inline: 24px; } }
+
+body.login .sp-footer__inner {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 8px; padding-block: 24px; text-align: center;
+}
+body.login .sp-footer__brand { display: flex; flex-direction: column; gap: 2px; }
+body.login .sp-footer__rights,
+body.login .sp-footer__links a {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 24px; font-weight: 500; color: #FFFFFF;
+}
+body.login .sp-footer__credit {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.85);
+}
+body.login .sp-footer__links,
+body.login .sp-footer__menu {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+}
+body.login .sp-footer__menu { margin: 0; padding: 0; list-style: none; }
+body.login .sp-footer__links a { text-decoration: none; text-underline-offset: 4px; box-shadow: none; }
+body.login .sp-footer__links a:hover,
+body.login .sp-footer__links a:focus-visible { color: #FFFFFF; text-decoration: underline; }
+body.login .sp-footer__links a:focus { box-shadow: none; }
+body.login .sp-footer__links a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; border-radius: 2px; }
+
+@media (min-width: 900px) {
+  body.login .sp-footer__inner { flex-direction: row; text-align: left; }
+}

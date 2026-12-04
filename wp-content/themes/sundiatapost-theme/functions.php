@@ -157,6 +157,32 @@ function sundiatapost_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'sundiatapost_assets' );
 
+/**
+ * wp-login.php: show the site footer below the login form.
+ * Uses a small self-contained stylesheet; the full theme CSS would restyle the login form.
+ * Skipped for the in-dashboard "session expired" login popup (interim login).
+ */
+function sundiatapost_login_footer_enabled() {
+    return empty( $GLOBALS['interim_login'] ) && ! isset( $_REQUEST['interim-login'] ); // phpcs:ignore WordPress.Security.NonceVerification
+}
+
+function sundiatapost_login_assets() {
+    if ( ! sundiatapost_login_footer_enabled() ) {
+        return;
+    }
+    $dir = get_template_directory();
+    wp_enqueue_style( 'sundiatapost-login-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap', array(), null );
+    wp_enqueue_style( 'sundiatapost-login-footer', get_template_directory_uri() . '/assets/css/login-footer.css', array( 'login', 'sundiatapost-login-fonts' ), (string) filemtime( $dir . '/assets/css/login-footer.css' ) );
+}
+add_action( 'login_enqueue_scripts', 'sundiatapost_login_assets' );
+
+function sundiatapost_login_footer() {
+    if ( sundiatapost_login_footer_enabled() ) {
+        get_template_part( 'template-parts/site-footer' );
+    }
+}
+add_action( 'login_footer', 'sundiatapost_login_footer' );
+
 function sundiatapost_resource_hints( $urls, $relation ) {
     if ( 'preconnect' === $relation ) {
         $urls[] = 'https://fonts.googleapis.com';
