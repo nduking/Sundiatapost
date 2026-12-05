@@ -1,2 +1,2 @@
-# Third-party PHP libraries: loaded by the theme, never requested directly.
+# Theme helper code: loaded by PHP, never requested directly.
 Require all denied

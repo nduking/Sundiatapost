@@ -1,13 +1,16 @@
 /*
-Theme Name:   Sundiata Post – Sovereignty Call
-Theme URI:    https://sundiatapost.com/
-Author:       Auxano Support Ltd
-Description:  Sovereignty Call — a monthly intellectual publication of Sundiata Post. Editorial design system (Bitter / Poppins / Spline Sans Mono, Sovereignty navy and vermilion).
-Version:      2.0.0
-License:      GPLv2 or later
-License URI:  https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain:  sundiatapost
-Tags:         one-column, custom-menu, featured-images
+Theme Name:        Sundiata Post – Sovereignty Call
+Theme URI:         https://sundiatapost.com/
+Author:            Auxano Support Ltd
+Description:       An editorial theme for Sovereignty Call, the monthly intellectual publication of Sundiata Post. Long-form article typography, a lead-essay homepage, editions archive, geo-aware membership pricing and share buttons. Pairs with the PressPaywall plugin for subscriptions and the Sundiata Post Essentials plugin for subscriber PDF downloads; works without them.
+Version:           2.1.0
+Requires at least: 6.4
+Tested up to:      7.1
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       sundiatapost
+Tags:              blog, news, two-columns, right-sidebar, custom-logo, custom-menu, editor-style, featured-images, threaded-comments, translation-ready, wide-blocks
 */
 
 /* ==========================================================================
@@ -272,6 +275,11 @@ button { font: inherit; cursor: pointer; }
 .sp-brand__name { font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 600; color: var(--sp-on-surface); }
 .sp-brand__rule { width: 1px; height: 16px; background: var(--sp-outline-variant); }
 .sp-brand__pub { font-family: var(--sp-font-display); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--sp-primary); }
+.sp-brand__logo { display: block; width: auto; height: 40px; max-width: 200px; object-fit: contain; }
+@media (max-width: 479px) {
+  .sp-brand__logo { height: 32px; max-width: 140px; }
+  .sp-brand--logo .sp-brand__pub { font-size: 14px; line-height: 20px; }
+}
 
 .sp-nav { display: none; align-items: center; gap: var(--sp-lg); }
 .sp-nav a {
@@ -829,7 +837,65 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 599px) { .sp-page-content { padding: var(--sp-lg); } }
 
 /* ==========================================================================
-   17. Reduced motion
+   17. Comments, tags, page links & WordPress core classes
+   ========================================================================== */
+.sp-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-sm); margin-top: var(--sp-xl); }
+.sp-tags a {
+  display: inline-block; padding: 4px var(--sp-sm); border: 1px solid var(--sp-outline-variant); border-radius: var(--sp-radius-sm);
+  color: var(--sp-primary); text-decoration: none; font-size: 13px; line-height: 18px;
+}
+.sp-tags a:hover { border-color: var(--sp-primary); color: var(--sp-primary); }
+
+.sp-page-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-sm); margin-top: var(--sp-xl); }
+.sp-page-links a, .sp-page-links > .sp-page-links__item {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 var(--sp-sm);
+  border: 1px solid var(--sp-outline-variant); border-radius: var(--sp-radius-sm); text-decoration: none;
+}
+.sp-page-links > .sp-page-links__item { background: var(--sp-primary); border-color: var(--sp-primary); color: var(--sp-on-primary); }
+
+.sp-comments { margin-top: var(--sp-section); padding-top: var(--sp-xl); border-top: 1px solid var(--sp-outline-variant); }
+.sp-page-content + .sp-comments { margin-top: var(--sp-xl); }
+.sp-comments h2 { color: var(--sp-primary); margin: 0 0 var(--sp-lg); }
+.sp-comment-list, .sp-comment-list .children { list-style: none; margin: 0; padding: 0; }
+.sp-comment-list .children { margin-left: var(--sp-lg); padding-left: var(--sp-md); border-left: 2px solid var(--sp-outline-variant); }
+.sp-comment-list .comment-body { padding: var(--sp-md) 0; border-bottom: 1px solid var(--sp-outline-variant); }
+.sp-comment-list .comment-author { display: flex; align-items: center; gap: var(--sp-sm); font-weight: 600; color: var(--sp-on-surface); }
+.sp-comment-list .comment-author .avatar { border-radius: 9999px; }
+.sp-comment-list .comment-author .says { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sp-comment-list .comment-metadata, .sp-comment-list .comment-meta { font-family: var(--sp-font-mono); font-size: 12px; color: var(--sp-outline); margin-top: 2px; }
+.sp-comment-list .comment-metadata a, .sp-comment-list .comment-meta a { color: inherit; text-decoration: none; }
+.sp-comment-list .comment-content { margin-top: var(--sp-sm); color: var(--sp-on-surface-variant); }
+.sp-comment-list .comment-content p { margin: 0 0 var(--sp-sm); }
+.sp-comment-list .reply a { font-size: 13px; font-weight: 600; color: var(--sp-secondary); text-decoration: none; }
+.sp-comment-list .comment-awaiting-moderation { font-style: italic; color: var(--sp-outline); }
+.sp-comments .comment-navigation .nav-links { display: flex; justify-content: space-between; margin: var(--sp-md) 0; }
+.sp-comments .comment-respond { margin-top: var(--sp-xl); }
+.sp-comments .comment-respond small a { margin-left: var(--sp-sm); font-size: 13px; font-weight: 600; }
+.sp-comments .comment-form { display: grid; gap: var(--sp-md); }
+.sp-comments .comment-form p { margin: 0; }
+.sp-comments .comment-form label { display: block; margin-bottom: var(--sp-xs); font-size: 14px; font-weight: 600; color: var(--sp-on-surface); }
+.sp-comments .comment-form input[type="text"],
+.sp-comments .comment-form input[type="email"],
+.sp-comments .comment-form input[type="url"],
+.sp-comments .comment-form textarea {
+  width: 100%; padding: 10px var(--sp-md);
+  border: 1px solid var(--sp-outline-variant); border-radius: var(--sp-radius-sm);
+  background: var(--sp-surface-lowest); color: var(--sp-on-surface);
+  font-family: var(--sp-font-body); font-size: 14px; line-height: 22px;
+}
+.sp-comments .comment-form input:focus, .sp-comments .comment-form textarea:focus {
+  outline: none; border-color: var(--sp-primary); box-shadow: 0 0 0 1px var(--sp-primary);
+}
+.sp-comments .comment-form-cookies-consent { display: flex; align-items: flex-start; gap: var(--sp-sm); }
+.sp-comments .comment-form-cookies-consent label { margin: 0; font-weight: 400; font-size: 13px; }
+.sp-comments .comment-notes, .sp-comments .logged-in-as { font-size: 13px; color: var(--sp-outline); }
+
+/* Required by WordPress: sticky posts and comments by the post's author. */
+.sticky { position: relative; }
+.bypostauthor > .comment-body { border-left: 3px solid var(--sp-vermilion); padding-left: var(--sp-md); }
+
+/* ==========================================================================
+   18. Reduced motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

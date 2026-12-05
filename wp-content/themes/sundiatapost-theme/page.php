@@ -16,7 +16,7 @@ get_header();
 		?>
 		<section class="sp-page-header">
 			<div class="sp-container sp-stack-xs">
-				<span class="sp-kicker">Sovereignty Call</span>
+				<span class="sp-kicker"><?php esc_html_e( 'Sovereignty Call', 'sundiatapost' ); ?></span>
 				<h1 class="t-headline-lg t-balance c-primary"><?php the_title(); ?></h1>
 			</div>
 		</section>
@@ -27,7 +27,20 @@ get_header();
 				<?php else : ?>
 					<div class="sp-prose sp-page-prose"><?php the_content(); ?></div>
 				<?php endif; ?>
+				<?php
+				wp_link_pages( array(
+					'before'      => '<nav class="sp-page-links t-label-lg" aria-label="' . esc_attr__( 'Page sections', 'sundiatapost' ) . '"><span>' . esc_html__( 'Pages:', 'sundiatapost' ) . '</span>',
+					'after'       => '</nav>',
+					'link_before' => '<span class="sp-page-links__item">',
+					'link_after'  => '</span>',
+				) );
+				?>
 			</article>
+			<?php
+			if ( ! $sp_is_app_page && ( comments_open() || get_comments_number() ) ) {
+				comments_template();
+			}
+			?>
 		</div>
 	<?php endwhile; ?>
 </main>

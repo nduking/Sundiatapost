@@ -70,6 +70,10 @@ function sp_page_url( $slug, $fallback = '' ) {
 
 /** Editions Archive (all posts). */
 function sp_editions_url() {
+	$pages = get_pages( array( 'meta_key' => '_wp_page_template', 'meta_value' => 'page-editions.php', 'number' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( $pages ) {
+		return get_permalink( $pages[0] );
+	}
 	return sp_page_url( 'editions', home_url( '/' ) );
 }
 
@@ -105,6 +109,20 @@ function sp_account_url() {
  *
  * @return array<int, array{label: string, url: string}>
  */
+/**
+ * URL of the site logo set in Appearance → Customize → Site Identity, or '' when none is set.
+ *
+ * @param string $size Registered image size.
+ */
+function sp_logo_src( $size = 'medium' ) {
+	$id = (int) get_theme_mod( 'custom_logo' );
+	if ( ! $id ) {
+		return '';
+	}
+	$src = wp_get_attachment_image_src( $id, $size );
+	return $src ? $src[0] : '';
+}
+
 function sp_footer_links() {
 	$links = array(
 		'about'          => __( 'About', 'sundiatapost' ),
@@ -176,9 +194,9 @@ function sp_current_section() {
 		), true ) ) {
 			return 'account';
 		}
-		return is_page( 'editions' ) ? 'editions' : '';
+		return ( is_page( 'editions' ) || is_page_template( 'page-editions.php' ) ) ? 'editions' : '';
 	}
-	if ( is_singular( array( 'post', 'product' ) ) || is_archive() || is_home() || is_search() ) {
+	if ( is_singular( 'post' ) || is_archive() || is_home() || is_search() ) {
 		return 'editions';
 	}
 	return '';
@@ -317,37 +335,6 @@ function sp_format_price( $amount, $symbol ) {
 }
 
 /**
- * Create the Editions Archive page once, so the nav has somewhere to point.
- */
-function sp_ensure_pages() {
-	if ( get_option( 'sundiatapost_pages_v1' ) === '1' ) {
-		return;
-	}
-	if ( ! get_page_by_path( 'editions' ) ) {
-		wp_insert_post( array(
-			'post_type'    => 'page',
-			'post_status'  => 'publish',
-			'post_title'   => __( 'Editions Archive', 'sundiatapost' ),
-			'post_name'    => 'editions',
-			'post_content' => '',
-		) );
-	}
-	update_option( 'sundiatapost_pages_v1', '1' );
-}
-add_action( 'init', 'sp_ensure_pages', 20 );
-
-/**
- * /pricing/ (linked from the Sovereignty module and old menus) goes to the subscribe page.
- */
-function sp_redirect_pricing() {
-	if ( is_404() && trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' ) === 'pricing' ) {
-		wp_safe_redirect( sp_pricing_url(), 302 );
-		exit;
-	}
-}
-add_action( 'template_redirect', 'sp_redirect_pricing' );
-
-/**
  * Customizer: membership desk email for Founding 100 seat requests.
  */
 function sp_customize_membership( $wp_customize ) {
@@ -361,27 +348,9 @@ function sp_customize_membership( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'sundiatapost_membership_email', array(
 		'label'       => __( 'Membership desk email', 'sundiatapost' ),
-		'description' => __( 'Where "Join the Founding 100" seat requests are sent. Defaults to the site admin email.', 'sundiatapost' ),
+		'description' => __( 'Where "Join the Founding 100" seat requests are sent, and the address shown on the Contact Us and Advertisement pages. Defaults to the site admin email.', 'sundiatapost' ),
 		'section'     => 'sundiatapost_sovereignty',
 		'type'        => 'email',
 	) );
 }
 add_action( 'customize_register', 'sp_customize_membership' );
-
-/**
- * [sp_email subject="..."] — mailto link to the membership/contact address set in the Customizer,
- * so pages never hard-code it. Address is obfuscated with antispambot().
- */
-function sp_email_shortcode( $atts ) {
-	$atts  = shortcode_atts( array( 'subject' => '' ), $atts, 'sp_email' );
-	$email = sp_membership_email();
-	if ( ! $email || ! is_email( $email ) ) {
-		return '';
-	}
-	$href = 'mailto:' . antispambot( $email, 1 );
-	if ( '' !== $atts['subject'] ) {
-		$href .= '?subject=' . rawurlencode( $atts['subject'] );
-	}
-	return sprintf( '<a href="%s">%s</a>', esc_attr( $href ), esc_html( antispambot( $email ) ) );
-}
-add_shortcode( 'sp_email', 'sp_email_shortcode' );

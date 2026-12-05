@@ -1,6 +1,9 @@
 <?php
 /**
- * Editions Archive (page with slug "editions") — all dispatches, newest first.
+ * Template Name: Editions Archive
+ *
+ * All dispatches, newest first. Used automatically for a page with the slug "editions",
+ * or choose it under Page Attributes → Template for any page.
  *
  * @package sundiatapost
  */

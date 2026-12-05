@@ -89,10 +89,32 @@ while ( have_posts() ) :
 				<div class="sp-article-layout__main">
 					<div class="sp-prose"><?php echo $sp_article['html']; // Already filtered through the_content. ?></div>
 
+					<?php
+					wp_link_pages( array(
+						'before'      => '<nav class="sp-page-links t-label-lg" aria-label="' . esc_attr__( 'Essay pages', 'sundiatapost' ) . '"><span>' . esc_html__( 'Pages:', 'sundiatapost' ) . '</span>',
+						'after'       => '</nav>',
+						'link_before' => '<span class="sp-page-links__item">',
+						'link_after'  => '</span>',
+					) );
+					?>
+
 					<?php if ( ! $sp_truncated ) : ?>
+						<?php if ( has_tag() ) : ?>
+							<div class="sp-tags t-label-lg">
+								<span class="c-muted"><?php esc_html_e( 'Topics', 'sundiatapost' ); ?></span>
+								<?php the_tags( '', '' ); ?>
+							</div>
+						<?php endif; ?>
+
 						<div class="sp-share-end">
 							<?php get_template_part( 'template-parts/share-bar', null, array( 'label' => __( 'Share this essay', 'sundiatapost' ) ) ); ?>
 						</div>
+
+						<?php
+						if ( comments_open() || get_comments_number() ) {
+							comments_template();
+						}
+						?>
 					<?php endif; ?>
 
 					<?php if ( $sp_truncated ) : ?>

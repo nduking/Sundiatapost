@@ -11,7 +11,9 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/sundiatapost-icon-192.jpg' ); ?>" sizes="192x192">
+	<?php if ( ! has_site_icon() ) : // A Site Icon set in Customize → Site Identity replaces this default. ?>
+		<link rel="icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/sundiatapost-icon-192.jpg' ); ?>" sizes="192x192">
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 
@@ -23,11 +25,16 @@
 
 <header class="sp-header">
 	<div class="sp-container sp-header__inner">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="sp-brand" aria-label="<?php esc_attr_e( 'Sundiata Post — Sovereignty Call, home', 'sundiatapost' ); ?>">
-			<span class="sp-brand__mark">
-				<span class="sp-brand__dot" aria-hidden="true"></span>
-				<span class="sp-brand__name">SundiataPost</span>
-			</span>
+		<?php $sp_logo_id = (int) get_theme_mod( 'custom_logo' ); ?>
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="sp-brand<?php echo $sp_logo_id ? ' sp-brand--logo' : ''; ?>" aria-label="<?php esc_attr_e( 'Sundiata Post — Sovereignty Call, home', 'sundiatapost' ); ?>">
+			<?php if ( $sp_logo_id ) : ?>
+				<?php echo wp_get_attachment_image( $sp_logo_id, 'medium', false, array( 'class' => 'sp-brand__logo', 'alt' => '', 'loading' => 'eager', 'decoding' => 'async', 'sizes' => '200px' ) ); ?>
+			<?php else : ?>
+				<span class="sp-brand__mark">
+					<span class="sp-brand__dot" aria-hidden="true"></span>
+					<span class="sp-brand__name">SundiataPost</span>
+				</span>
+			<?php endif; ?>
 			<span class="sp-brand__rule" aria-hidden="true"></span>
 			<span class="sp-brand__pub">Sovereignty Call</span>
 		</a>

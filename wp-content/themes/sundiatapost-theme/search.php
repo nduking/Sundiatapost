@@ -29,7 +29,7 @@ get_header();
 			<div class="sp-grid sp-grid--3">
 				<?php while ( have_posts() ) : the_post(); ?>
 					<?php
-					if ( in_array( get_post_type(), array( 'post', 'product' ), true ) ) {
+					if ( 'post' === get_post_type() ) {
 						get_template_part( 'template-parts/card-post', null, array( 'show_date' => true ) );
 					} else {
 						get_template_part( 'template-parts/card-brief' );

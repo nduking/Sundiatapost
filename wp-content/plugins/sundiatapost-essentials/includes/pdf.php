@@ -3,9 +3,11 @@
  * "Download PDF" for articles: a branded PDF of the full essay, for active subscribers only.
  *
  * Link: {permalink}?sp_pdf={post_id}. Readers without an active subscription are sent to the
- * subscribe page. Built with the bundled dompdf library (inc/vendor/dompdf, LGPL).
+ * subscribe page. Built with the bundled dompdf library (vendor/dompdf, LGPL-2.1).
  *
- * @package sundiatapost
+ * The theme shows the button through sp_pdf_url() / sp_user_can_download_pdf() when this plugin is active.
+ *
+ * @package sundiatapost-essentials
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +39,7 @@ function sp_handle_pdf_request() {
 		return;
 	}
 	$post = get_post( absint( $_GET['sp_pdf'] ) );
-	if ( ! $post || 'publish' !== $post->post_status || ! in_array( $post->post_type, array( 'post', 'product' ), true ) || post_password_required( $post ) ) {
+	if ( ! $post || 'publish' !== $post->post_status || ! 'post' === $post->post_type || post_password_required( $post ) ) {
 		return; // Not a downloadable article: let WordPress show whatever it normally would.
 	}
 
@@ -47,7 +49,7 @@ function sp_handle_pdf_request() {
 	}
 
 	if ( ! sp_user_can_download_pdf( $post->ID ) ) {
-		wp_safe_redirect( add_query_arg( 'sp_notice', 'pdf', sp_pricing_url() ) );
+		wp_safe_redirect( add_query_arg( 'sp_notice', 'pdf', spe_pricing_url() ) );
 		exit;
 	}
 
@@ -117,17 +119,17 @@ function sp_pdf_article_html( $post ) {
 
 /** Build and send the PDF. */
 function sp_stream_article_pdf( $post ) {
-	require_once get_template_directory() . '/inc/vendor/dompdf/autoload.inc.php';
+	require_once SPE_DIR . 'vendor/dompdf/autoload.inc.php';
 
 	$uploads   = wp_get_upload_dir();
 	$cache_dir = trailingslashit( $uploads['basedir'] ) . 'sundiatapost-pdf-fonts';
 	if ( ! is_dir( $cache_dir ) ) {
 		wp_mkdir_p( $cache_dir );
 	}
-	$font_dir = get_template_directory() . '/assets/fonts/pdf';
+	$font_dir = untrailingslashit( SPE_DIR . 'fonts' );
 
-	$cat     = sp_primary_category( $post->ID );
-	$edition = sp_edition_label( $post->ID );
+	$cat     = spe_primary_category( $post->ID );
+	$edition = spe_edition_label( $post->ID );
 	$thumb   = '';
 	if ( has_post_thumbnail( $post ) ) {
 		$src   = wp_get_attachment_image_src( get_post_thumbnail_id( $post ), 'large' ); // uncropped
@@ -154,6 +156,8 @@ body { font-family: 'Poppins', 'DejaVu Sans', sans-serif; font-size: 10.5pt; lin
 .masthead td { vertical-align: middle; }
 .dot { display: inline-block; width: 7pt; height: 7pt; background: #DC4B39; border-radius: 4pt; }
 .brand { font-weight: 600; color: #131C28; font-size: 10pt; }
+.logo-cell { width: 1%; padding-right: 6pt; white-space: nowrap; }
+.logo { display: block; height: 26pt; width: auto; }
 .pub { font-family: 'Bitter', serif; font-weight: 600; color: #0D3464; font-size: 11pt; padding-left: 6pt; border-left: 1px solid #DAE3F3; }
 .edition { text-align: right; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.8pt; color: #410002; text-transform: uppercase; }
 .edition span { background: #FFEDEA; padding: 2pt 5pt; }
@@ -203,7 +207,13 @@ h1 { font-family: 'Bitter', serif; font-weight: 700; font-size: 24pt; line-heigh
 </style></head>
 <body>
 	<table class="masthead" width="100%" cellspacing="0" cellpadding="0"><tr>
-		<td><span class="dot"></span>&nbsp; <span class="brand">SundiataPost</span> &nbsp;<span class="pub">Sovereignty Call</span></td>
+		<?php $logo_path = sp_pdf_local_path( spe_logo_src( 'medium' ) ); ?>
+		<?php if ( $logo_path ) : ?>
+			<td class="logo-cell"><img class="logo" src="<?php echo esc_attr( $logo_path ); ?>" alt="Sundiata Post"></td>
+			<td><span class="pub">Sovereignty Call</span></td>
+		<?php else : ?>
+			<td><span class="dot"></span>&nbsp; <span class="brand">SundiataPost</span> &nbsp;<span class="pub">Sovereignty Call</span></td>
+		<?php endif; ?>
 		<?php if ( $edition ) : ?><td class="edition"><span><?php echo esc_html( $edition ); ?></span></td><?php endif; ?>
 	</tr></table>
 
@@ -211,7 +221,7 @@ h1 { font-family: 'Bitter', serif; font-weight: 700; font-size: 24pt; line-heigh
 	<h1><?php echo esc_html( get_the_title( $post ) ); ?></h1>
 	<?php if ( has_excerpt( $post ) ) : ?><p class="dek"><?php echo esc_html( get_the_excerpt( $post ) ); ?></p><?php endif; ?>
 	<?php $sp_author = get_the_author_meta( 'display_name', $post->post_author ); ?>
-	<div class="byline"><?php if ( $sp_author ) : ?><strong><?php echo esc_html( $sp_author ); ?></strong> &nbsp;•&nbsp; <?php endif; ?><?php echo esc_html( sp_meta_line( $post->ID, false, true ) ); ?></div>
+	<div class="byline"><?php if ( $sp_author ) : ?><strong><?php echo esc_html( $sp_author ); ?></strong> &nbsp;•&nbsp; <?php endif; ?><?php echo esc_html( spe_meta_line( $post->ID ) ); ?></div>
 
 	<?php if ( $thumb ) : ?>
 		<div class="figure"><img src="<?php echo esc_attr( $thumb ); ?>" alt=""></div>
@@ -223,7 +233,7 @@ h1 { font-family: 'Bitter', serif; font-weight: 700; font-size: 24pt; line-heigh
 	<p class="endnote">
 		<?php
 		/* translators: 1: reader name, 2: date */
-		echo esc_html( sprintf( __( 'Downloaded by %1$s on %2$s for personal use. © Sundiata Post — please share the link, not this file.', 'sundiatapost' ), $reader->display_name, wp_date( 'j F Y' ) ) );
+		echo esc_html( sprintf( __( 'Downloaded by %1$s on %2$s for personal use. © Sundiata Post — please share the link, not this file.', 'sundiatapost-essentials' ), $reader->display_name, wp_date( 'j F Y' ) ) );
 		?>
 		<br><?php echo esc_html( get_permalink( $post ) ); ?>
 	</p>
@@ -239,7 +249,7 @@ h1 { font-family: 'Bitter', serif; font-weight: 700; font-size: 24pt; line-heigh
 	$options->set( 'fontDir', $cache_dir );
 	$options->set( 'fontCache', $cache_dir );
 	$options->set( 'tempDir', get_temp_dir() );
-	$options->set( 'chroot', array( $font_dir, $uploads['basedir'], get_template_directory() . '/inc/vendor/dompdf' ) );
+	$options->set( 'chroot', array( $font_dir, $uploads['basedir'], untrailingslashit( SPE_DIR . 'vendor/dompdf' ) ) );
 	$options->set( 'dpi', 96 );
 
 	$dompdf = new \Dompdf\Dompdf( $options );

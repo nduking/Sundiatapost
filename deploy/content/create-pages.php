@@ -155,7 +155,7 @@ $sp_pages = array (
 <ul>
 <li><strong>Payment providers</strong> (Stripe, PayPal, Paystack, Flutterwave), as described above.</li>
 <li><strong>Email delivery.</strong> Account confirmations, receipts, renewal notices and password resets are sent through an email delivery service, which processes your email address for that purpose.</li>
-<li><strong>Fonts.</strong> Our typefaces are loaded from Google Fonts, which means your browser connects to Google\'s servers and shares your IP address with Google when you load a page.</li>
+<li><strong>Fonts.</strong> Some of our typefaces are loaded from Google Fonts, which means your browser connects to Google\'s servers and shares your IP address with Google when you load a page.</li>
 <li><strong>Hosting and security.</strong> Our hosting and network-security providers process visitor IP addresses and request data in order to deliver the site and protect it from attacks.</li>
 </ul>
 

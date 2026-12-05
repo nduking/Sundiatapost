@@ -5,7 +5,7 @@
  *
  * Args:
  *   label  optional visible label before the icons (e.g. "Share this essay")
- *   pdf    show the Download PDF button (default true)
+ *   pdf    show the Download PDF button (default true; needs the Sundiata Post Essentials plugin)
  *
  * Instagram has no web "share a link" address: its button opens the device share sheet where
  * available (phones), otherwise copies the link for pasting into Instagram (see theme.js).
@@ -14,7 +14,8 @@
  */
 
 $sp_label = isset( $args['label'] ) ? $args['label'] : '';
-$sp_pdf   = ! isset( $args['pdf'] ) || $args['pdf'];
+// The PDF button needs the Sundiata Post Essentials plugin.
+$sp_pdf   = ( ! isset( $args['pdf'] ) || $args['pdf'] ) && function_exists( 'sp_pdf_url' ) && function_exists( 'sp_user_can_download_pdf' );
 $sp_url   = get_permalink();
 $sp_title = wp_strip_all_tags( get_the_title() );
 
