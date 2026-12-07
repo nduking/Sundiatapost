@@ -92,6 +92,91 @@ function sp_pricing_url() {
 	return $id ? get_permalink( $id ) : home_url( '/signup/' );
 }
 
+/* -------------------------------------------------------------------------
+ * Paywall plugin bridge. Every call into the PressPaywall plugin goes through
+ * these, so a plugin error (or an older AeroPaywall build) can't take the
+ * whole page down: the error is written to the PHP error log and the page
+ * renders with a short notice in place of the failed section.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Run $fn; on any error/exception, log it and return $fallback.
+ *
+ * @param callable $fn       Work to do.
+ * @param mixed    $fallback Value returned if $fn throws.
+ * @param string   $context  Label for the log line.
+ */
+function sp_safely( $fn, $fallback = null, $context = 'paywall' ) {
+	try {
+		return call_user_func( $fn );
+	} catch ( \Throwable $e ) {
+		error_log( sprintf( '[sundiatapost] %s failed: %s in %s:%d', $context, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		return $fallback;
+	}
+}
+
+/** The paywall plugin's main class name (PressPaywall 2.1+, or the older AeroPaywall), or ''. */
+function sp_paywall_class( $suffix = '' ) {
+	foreach ( array( 'PressPaywall', 'AeroPaywall' ) as $base ) {
+		if ( class_exists( $base . $suffix ) ) {
+			return $base . $suffix;
+		}
+	}
+	return '';
+}
+
+/** Notice shown where a paywall section could not be displayed. */
+function sp_paywall_unavailable_notice() {
+	return '<div class="sp-alert sp-alert--error" role="status">' . esc_html__( 'This section is temporarily unavailable. Please refresh the page, or contact us if it keeps happening.', 'sundiatapost' ) . '</div>';
+}
+
+/**
+ * Render a paywall shortcode by its short name ("pricing", "signup", "login", "profile"...),
+ * using whichever prefix the installed plugin registers (presspaywall_ or aeropaywall_).
+ *
+ * @param string $name Shortcode name without prefix.
+ * @param string $atts Raw attribute string, e.g. 'type="b2c"'.
+ */
+function sp_paywall_shortcode( $name, $atts = '' ) {
+	$tag = '';
+	foreach ( array( 'presspaywall_', 'aeropaywall_', '' ) as $prefix ) {
+		if ( shortcode_exists( $prefix . $name ) ) {
+			$tag = $prefix . $name;
+			break;
+		}
+	}
+	if ( '' === $tag ) {
+		return current_user_can( 'activate_plugins' )
+			? '<div class="sp-alert sp-alert--error" role="status">' . esc_html__( 'The PressPaywall plugin is not active, so this section cannot be shown.', 'sundiatapost' ) . '</div>'
+			: sp_paywall_unavailable_notice();
+	}
+
+	$level = ob_get_level();
+	ob_start();
+	try {
+		$html = do_shortcode( '[' . $tag . ( '' !== $atts ? ' ' . $atts : '' ) . ']' );
+		return ob_get_clean() . $html;
+	} catch ( \Throwable $e ) {
+		while ( ob_get_level() > $level ) {
+			ob_end_clean();
+		}
+		error_log( sprintf( '[sundiatapost] [%s] failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		return sp_paywall_unavailable_notice();
+	}
+}
+
+/** Whether a user has an active subscription (individual or through a corporate account). */
+function sp_user_is_subscriber( $user_id = 0 ) {
+	$user_id = $user_id ? (int) $user_id : get_current_user_id();
+	$b2b     = sp_paywall_class( '_B2B' );
+	if ( ! $user_id || ! $b2b || ! method_exists( $b2b, 'user_has_active_access' ) ) {
+		return false;
+	}
+	return (bool) sp_safely( function () use ( $b2b, $user_id ) {
+		return call_user_func( array( $b2b, 'user_has_active_access' ), $user_id );
+	}, false, 'subscription check' );
+}
+
 /** Sign-up page: the "signup" page, else the pricing/subscribe page. */
 function sp_signup_url() {
 	$page = get_page_by_path( 'signup' );
@@ -306,15 +391,19 @@ function sp_content_is_truncated( $html ) {
 
 /** Founding 100 seats left, from the Sovereignty module (null if unavailable). */
 function sp_founding_seats_left() {
-	if ( ! class_exists( 'PressPaywall' ) ) {
+	$main = sp_paywall_class();
+	if ( ! $main || ! method_exists( $main, 'get_instance' ) ) {
 		return null;
 	}
-	$plugin = PressPaywall::get_instance();
-	if ( empty( $plugin->sovereignty ) || ! method_exists( $plugin->sovereignty, 'get_founding_members' ) ) {
-		return null;
-	}
-	$cap = defined( 'PressPaywall_Sovereignty::FOUNDING_CAP' ) ? PressPaywall_Sovereignty::FOUNDING_CAP : 100;
-	return max( 0, $cap - count( $plugin->sovereignty->get_founding_members( false ) ) );
+	return sp_safely( function () use ( $main ) {
+		$plugin = call_user_func( array( $main, 'get_instance' ) );
+		if ( empty( $plugin->sovereignty ) || ! method_exists( $plugin->sovereignty, 'get_founding_members' ) ) {
+			return null;
+		}
+		$class = get_class( $plugin->sovereignty );
+		$cap   = defined( $class . '::FOUNDING_CAP' ) ? (int) constant( $class . '::FOUNDING_CAP' ) : 100;
+		return max( 0, $cap - count( (array) $plugin->sovereignty->get_founding_members( false ) ) );
+	}, null, 'founding seats' );
 }
 
 /** Membership desk email (Customizer → Sovereignty Call), defaulting to the site admin email. */
@@ -330,9 +419,12 @@ function sp_membership_email() {
 function sp_plan_prices() {
 	$s        = get_option( 'aeropaywall_settings', array() );
 	// Geo-pricing (paywall plugin): Nigeria sees Naira, elsewhere US dollars; otherwise the site default.
-	$currency = class_exists( 'PressPaywall_Geo' )
-		? PressPaywall_Geo::currency( $s )
-		: ( isset( $s['b2c_currency'] ) ? strtoupper( $s['b2c_currency'] ) : 'USD' );
+	$s        = is_array( $s ) ? $s : array();
+	$fallback = isset( $s['b2c_currency'] ) ? strtoupper( (string) $s['b2c_currency'] ) : 'USD';
+	$geo      = sp_paywall_class( '_Geo' );
+	$currency = $geo ? (string) sp_safely( function () use ( $geo, $s ) {
+		return call_user_func( array( $geo, 'currency' ), $s );
+	}, $fallback, 'geo currency' ) : $fallback;
 	$symbols  = array( 'NGN' => '₦', 'EUR' => '€', 'GBP' => '£' );
 	$is_ngn   = $currency === 'NGN';
 	$prices   = array( 'currency' => $currency, 'symbol' => isset( $symbols[ $currency ] ) ? $symbols[ $currency ] : '$' );

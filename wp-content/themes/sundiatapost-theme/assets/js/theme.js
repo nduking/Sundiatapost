@@ -124,6 +124,17 @@
 		toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 4000);
 	};
 
+	/* Back from a successful payment: confirm it, and drop the flag from the address bar */
+	var paid = document.querySelector('[data-sp-payment-success]');
+	if (paid) {
+		setTimeout(function () { toast(paid.getAttribute('data-sp-payment-success')); }, 300);
+		if (window.history && window.history.replaceState && window.URL) {
+			var clean = new URL(window.location.href);
+			clean.searchParams.delete('ap_payment');
+			window.history.replaceState(null, '', clean.toString());
+		}
+	}
+
 	/* Social share links: open in a small window on desktop (a normal new tab if blocked) */
 	document.querySelectorAll('[data-sp-share-popup]').forEach(function (link) {
 		link.addEventListener('click', function (e) {

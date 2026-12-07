@@ -140,3 +140,9 @@ function sundiatapost_login_headertext() {
 	return get_bloginfo( 'name' );
 }
 add_filter( 'login_headertext', 'sundiatapost_login_headertext' );
+
+/**
+ * The theme confirms a successful payment with its own toast (footer.php, theme.js),
+ * so the paywall plugin's plain notice is turned off.
+ */
+add_filter( 'presspaywall_show_payment_notice', '__return_false' );

@@ -153,8 +153,8 @@ $sp_featured = new WP_Query( array(
 			<?php endif; ?>
 		</div>
 		<p class="t-body-lg c-muted t-pretty sp-prose-width">Founding 100 membership is strictly capped at <strong class="c-ink">100 members</strong> across Nigeria (&#8358;40,000/yr) and International ($50/yr) tiers, with rates protected for your first three years.</p>
-		<div class="sp-founding__plugin"><?php echo do_shortcode( '[sovereignty_founding_members]' ); ?></div>
-		<div class="sp-founding__plugin"><?php echo do_shortcode( '[sovereignty_verify_certificate]' ); ?></div>
+		<div class="sp-founding__plugin"><?php echo sp_paywall_shortcode( 'sovereignty_founding_members' ); // Plugin output. ?></div>
+		<div class="sp-founding__plugin"><?php echo sp_paywall_shortcode( 'sovereignty_verify_certificate' ); // Plugin output. ?></div>
 	</section>
 
 	<!-- FAQ & contact -->

@@ -26,7 +26,7 @@ $sp_period = array(
 );
 
 $sp_user_id    = get_current_user_id();
-$sp_subscribed = $sp_user_id && class_exists( 'PressPaywall_B2B' ) && PressPaywall_B2B::user_has_active_access( $sp_user_id );
+$sp_subscribed = $sp_user_id && sp_user_is_subscriber( $sp_user_id );
 
 $sp_seats      = sp_founding_seats_left();
 $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_build_query( array(
@@ -185,7 +185,7 @@ $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_b
 					<?php endif; ?>
 				</header>
 				<div class="sp-checkout__plugin">
-					<?php echo do_shortcode( is_user_logged_in() ? '[presspaywall_pricing type="b2c"]' : '[presspaywall_signup]' ); ?>
+					<?php echo is_user_logged_in() ? sp_paywall_shortcode( 'pricing', 'type="b2c"' ) : sp_paywall_shortcode( 'signup' ); // Plugin output. ?>
 				</div>
 			</div>
 		</section>
