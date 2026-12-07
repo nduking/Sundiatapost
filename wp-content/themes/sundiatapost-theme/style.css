@@ -307,11 +307,49 @@ button { font: inherit; cursor: pointer; }
   font-size: 16px; font-weight: 600; color: var(--sp-on-surface-variant);
   border-bottom: 1px solid var(--sp-surface-container);
 }
-.sp-mobile-nav a:last-child { border-bottom: 0; }
+.sp-mobile-nav a:last-child, .sp-mobile-nav > a:last-of-type { border-bottom: 0; }
 .sp-mobile-nav a[aria-current="page"] { color: var(--sp-primary); box-shadow: inset 3px 0 0 var(--sp-vermilion); padding-left: 12px; }
 
-@media (min-width: 768px) {
-  .sp-nav { display: flex; }
+/* Account area: Log in / Sign up buttons, or the My Account menu once signed in */
+.sp-nav { margin-left: auto; }
+.sp-header__actions { display: none; align-items: center; gap: var(--sp-sm); margin-left: var(--sp-sm); }
+.sp-btn--sm { min-height: 36px; padding: 0 var(--sp-md); }
+.sp-account { position: relative; }
+.sp-account__toggle { gap: 6px; }
+.sp-account__toggle .sp-icon { font-size: 18px; }
+.sp-account__chevron { transition: transform var(--sp-state); }
+.sp-account__toggle[aria-expanded="true"] .sp-account__chevron { transform: rotate(180deg); }
+.sp-account__toggle[aria-current="page"] { border-color: var(--sp-primary); }
+.sp-account__menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+  min-width: 200px; margin: 0; padding: var(--sp-xs); list-style: none;
+  background: var(--sp-surface-lowest); border: 1px solid var(--sp-outline-variant); border-radius: var(--sp-radius);
+  box-shadow: 0 8px 24px rgba(13, 52, 100, 0.12);
+}
+.sp-account__menu[hidden] { display: none; }
+.sp-account__menu a {
+  display: flex; align-items: center; gap: var(--sp-sm); padding: 10px var(--sp-sm); border-radius: var(--sp-radius-sm);
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sp-on-surface); text-decoration: none;
+}
+.sp-account__menu a:hover, .sp-account__menu a:focus-visible { background: var(--sp-surface-low); color: var(--sp-primary); }
+.sp-account__menu a:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: -2px; }
+.sp-account__menu .sp-icon { font-size: 18px; color: var(--sp-outline); }
+.sp-account__menu .sp-account__logout { color: var(--sp-secondary); }
+.sp-account__menu .sp-account__logout .sp-icon { color: currentColor; }
+.sp-account__menu .sp-account__logout:hover, .sp-account__menu .sp-account__logout:focus-visible { background: var(--sp-secondary-container); color: var(--sp-secondary); }
+
+/* Account options at the bottom of the phone menu */
+.sp-mobile-nav__actions { display: grid; gap: var(--sp-sm); margin-top: var(--sp-sm); padding-top: var(--sp-md); border-top: 1px solid var(--sp-outline-variant); }
+.sp-mobile-nav .sp-mobile-nav__actions .sp-btn { display: flex; padding: 0 var(--sp-lg); border: 1px solid transparent; font-size: 14px; }
+.sp-mobile-nav .sp-mobile-nav__actions .sp-btn--outline { border-color: var(--sp-outline-variant); color: var(--sp-primary); }
+.sp-mobile-nav .sp-mobile-nav__actions .sp-btn--primary { color: var(--sp-on-secondary); }
+.sp-mobile-nav .sp-mobile-nav__account { display: flex; align-items: center; gap: var(--sp-sm); border-bottom: 1px solid var(--sp-surface-container); }
+.sp-mobile-nav .sp-mobile-nav__account:last-child { border-bottom: 0; color: var(--sp-secondary); }
+.sp-mobile-nav__account .sp-icon { font-size: 20px; }
+
+/* Full menu from 1024px; below that the menu button opens the panel */
+@media (min-width: 1024px) {
+  .sp-nav, .sp-header__actions { display: flex; }
   .sp-nav-toggle, .sp-mobile-nav { display: none !important; }
 }
 

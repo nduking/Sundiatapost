@@ -22,6 +22,9 @@ function sp_icon( $name, $class = '' ) {
 		'check_circle'   => 'M16.59 7.58L10 14.17l-3.59-3.58L5 12l5 5 8-8zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z',
 		'visibility'     => 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z',
 		'download'       => 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+		'expand_more'    => 'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z',
+		'person'         => 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+		'logout'         => 'M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z',
 		'lock'           => 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
 		// Brand marks (Simple Icons, CC0).
 		'facebook'       => 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
@@ -87,6 +90,20 @@ function sp_pricing_url() {
 	}
 	$id = sp_find_page_with_shortcode( array( 'presspaywall_pricing', 'aeropaywall_pricing', 'presspaywall_signup', 'aeropaywall_signup' ) );
 	return $id ? get_permalink( $id ) : home_url( '/signup/' );
+}
+
+/** Sign-up page: the "signup" page, else the pricing/subscribe page. */
+function sp_signup_url() {
+	$page = get_page_by_path( 'signup' );
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page );
+	}
+	return sp_pricing_url();
+}
+
+/** Log out, then return to the homepage (WordPress adds the security nonce). */
+function sp_logout_url() {
+	return wp_logout_url( home_url( '/' ) );
 }
 
 function sp_login_url() {
@@ -173,8 +190,7 @@ function sp_nav_items() {
 		array( __( 'Home', 'sundiatapost' ), home_url( '/' ), $section === 'home' ),
 		array( __( 'Editions Archive', 'sundiatapost' ), sp_editions_url(), $section === 'editions' ),
 		array( __( 'Founding 100', 'sundiatapost' ), sp_founding_url(), false ),
-		array( __( 'Pricing', 'sundiatapost' ), sp_pricing_url(), $section === 'pricing' ),
-		array( __( 'My Account', 'sundiatapost' ), sp_account_url(), $section === 'account' ),
+		// Pricing and the account link live in the header's account area (Sign up / Log in / My Account).
 	);
 }
 

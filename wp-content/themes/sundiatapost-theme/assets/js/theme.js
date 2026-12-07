@@ -30,6 +30,59 @@
 		});
 	}
 
+	/* My Account menu (signed-in readers): opens on click, closes on Escape or a click elsewhere */
+	document.querySelectorAll('[data-sp-account]').forEach(function (wrap) {
+		var btn = wrap.querySelector('.sp-account__toggle');
+		var menu = wrap.querySelector('.sp-account__menu');
+		if (!btn || !menu) {
+			return;
+		}
+		var items = function () {
+			return Array.prototype.slice.call(menu.querySelectorAll('a'));
+		};
+		var setOpen = function (open, focusFirst) {
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			menu.hidden = !open;
+			if (open && focusFirst && items()[0]) {
+				items()[0].focus();
+			}
+		};
+		btn.addEventListener('click', function () {
+			setOpen(btn.getAttribute('aria-expanded') !== 'true', false);
+		});
+		btn.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowDown') {
+				e.preventDefault();
+				setOpen(true, true);
+			}
+		});
+		menu.addEventListener('keydown', function (e) {
+			var list = items();
+			var i = list.indexOf(document.activeElement);
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				var next = e.key === 'ArrowDown' ? (i + 1) % list.length : (i - 1 + list.length) % list.length;
+				list[next].focus();
+			}
+		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+				setOpen(false);
+				btn.focus();
+			}
+		});
+		document.addEventListener('click', function (e) {
+			if (!wrap.contains(e.target)) {
+				setOpen(false);
+			}
+		});
+		wrap.addEventListener('focusout', function (e) {
+			if (e.relatedTarget && !wrap.contains(e.relatedTarget)) {
+				setOpen(false);
+			}
+		});
+	});
+
 	/* Share: native share sheet where available, otherwise copy the link */
 	document.querySelectorAll('[data-sp-share]').forEach(function (btn) {
 		btn.addEventListener('click', function () {
