@@ -28,7 +28,13 @@ function sp_user_can_download_pdf( $post_id ) {
 	if ( ! is_user_logged_in() ) {
 		return false;
 	}
-	return class_exists( 'PressPaywall_B2B' ) && PressPaywall_B2B::user_has_active_access( get_current_user_id() );
+	// The check lives on PressPaywall_Paywall in current versions, on PressPaywall_B2B in older ones.
+	foreach ( array( 'PressPaywall_Paywall', 'PressPaywall_B2B' ) as $class ) {
+		if ( class_exists( $class ) && method_exists( $class, 'user_has_active_access' ) ) {
+			return (bool) call_user_func( array( $class, 'user_has_active_access' ), get_current_user_id() );
+		}
+	}
+	return false;
 }
 
 /**

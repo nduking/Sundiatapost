@@ -218,7 +218,7 @@
 	});
 
 	/* Carry the chosen plan into the paywall plugin's forms: the checkout's plan pills,
-	   or the "Select Plan Tier" dropdown on its account form. */
+	   or the plan dropdown / radio cards on its account form. */
 	var applyPlan = function (plan) {
 		var pill = document.querySelector('.ap-tier-pill[data-tier="' + plan + '"]');
 		if (pill) {
@@ -229,6 +229,13 @@
 		if (select && select.querySelector('option[value="' + plan + '"]')) {
 			select.value = plan;
 			select.dispatchEvent(new Event('change', { bubbles: true }));
+			return true;
+		}
+		// Newer plugin versions show the plans as radio cards
+		var radio = document.querySelector('input[type="radio"][name="ap_b2c_tier"][value="' + plan + '"]');
+		if (radio) {
+			radio.checked = true;
+			radio.dispatchEvent(new Event('change', { bubbles: true }));
 			return true;
 		}
 		return false;

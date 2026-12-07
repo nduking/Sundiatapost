@@ -168,13 +168,30 @@ function sp_paywall_shortcode( $name, $atts = '' ) {
 /** Whether a user has an active subscription (individual or through a corporate account). */
 function sp_user_is_subscriber( $user_id = 0 ) {
 	$user_id = $user_id ? (int) $user_id : get_current_user_id();
-	$b2b     = sp_paywall_class( '_B2B' );
-	if ( ! $user_id || ! $b2b || ! method_exists( $b2b, 'user_has_active_access' ) ) {
+	if ( ! $user_id ) {
 		return false;
 	}
-	return (bool) sp_safely( function () use ( $b2b, $user_id ) {
-		return call_user_func( array( $b2b, 'user_has_active_access' ), $user_id );
-	}, false, 'subscription check' );
+	// The check lives on PressPaywall_Paywall in current versions, on the _B2B class in older ones.
+	foreach ( array( '_Paywall', '_B2B' ) as $suffix ) {
+		$class = sp_paywall_class( $suffix );
+		if ( $class && method_exists( $class, 'user_has_active_access' ) ) {
+			return (bool) sp_safely( function () use ( $class, $user_id ) {
+				return call_user_func( array( $class, 'user_has_active_access' ), $user_id );
+			}, false, 'subscription check' );
+		}
+	}
+	return false;
+}
+
+/** The paywall plugin's settings (presspaywall_settings, or aeropaywall_settings in older versions). */
+function sp_paywall_settings() {
+	foreach ( array( 'presspaywall_settings', 'aeropaywall_settings' ) as $option ) {
+		$settings = get_option( $option );
+		if ( is_array( $settings ) && $settings ) {
+			return $settings;
+		}
+	}
+	return array();
 }
 
 /** Sign-up page: the "signup" page, else the pricing/subscribe page. */
@@ -386,7 +403,7 @@ function sp_prepare_article( $html ) {
 
 /** Whether the paywall cut this article short for the current reader. */
 function sp_content_is_truncated( $html ) {
-	return strpos( $html, 'aeropaywall-truncated-wrapper' ) !== false;
+	return strpos( $html, 'presspaywall-truncated-wrapper' ) !== false || strpos( $html, 'aeropaywall-truncated-wrapper' ) !== false;
 }
 
 /** Founding 100 seats left, from the Sovereignty module (null if unavailable). */
@@ -417,9 +434,8 @@ function sp_membership_email() {
  * Returns array( 'symbol' => '₦', 'monthly' => float|null, 'annually' => float|null ).
  */
 function sp_plan_prices() {
-	$s        = get_option( 'aeropaywall_settings', array() );
 	// Geo-pricing (paywall plugin): Nigeria sees Naira, elsewhere US dollars; otherwise the site default.
-	$s        = is_array( $s ) ? $s : array();
+	$s        = sp_paywall_settings();
 	$fallback = isset( $s['b2c_currency'] ) ? strtoupper( (string) $s['b2c_currency'] ) : 'USD';
 	$geo      = sp_paywall_class( '_Geo' );
 	$currency = $geo ? (string) sp_safely( function () use ( $geo, $s ) {

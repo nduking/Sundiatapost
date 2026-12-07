@@ -846,19 +846,30 @@ button { font: inherit; cursor: pointer; }
 /* The plugin colours its buttons from its "accent colour" setting; use the design navy here */
 .sp-checkout__plugin, .sp-auth__plugin { --ap-accent-color: var(--sp-primary); }
 /* Flatten the plugin's own card inside the design frame */
+/* The plugin's classes are presspaywall-* (2.1+) or aeropaywall-* (older versions) */
+.sp-checkout__plugin .presspaywall-auth-container,
+.sp-auth__plugin .presspaywall-auth-container,
 .sp-checkout__plugin .aeropaywall-auth-container,
 .sp-auth__plugin .aeropaywall-auth-container {
   max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent;
 }
+.sp-checkout__plugin .presspaywall-form,
 .sp-checkout__plugin .aeropaywall-form { max-width: 560px; }
+.sp-checkout__plugin .presspaywall-form-title,
+.sp-checkout__plugin .presspaywall-form-subtitle,
+.sp-auth__plugin .presspaywall-form-title,
 .sp-checkout__plugin .aeropaywall-form-title,
 .sp-checkout__plugin .aeropaywall-form-subtitle,
 .sp-auth__plugin .aeropaywall-form-title { display: none; } /* the design header above replaces them */
+.sp-checkout__plugin .presspaywall-btn-primary,
+.sp-auth__plugin .presspaywall-btn-primary,
 .sp-checkout__plugin .aeropaywall-btn-primary,
 .sp-auth__plugin .aeropaywall-btn-primary {
   background: var(--sp-primary); border-color: var(--sp-primary); color: var(--sp-on-primary);
   border-radius: var(--sp-radius-sm); box-shadow: none;
 }
+.sp-checkout__plugin .presspaywall-btn-primary:hover,
+.sp-auth__plugin .presspaywall-btn-primary:hover,
 .sp-checkout__plugin .aeropaywall-btn-primary:hover,
 .sp-auth__plugin .aeropaywall-btn-primary:hover { background: var(--sp-primary-20); }
 
