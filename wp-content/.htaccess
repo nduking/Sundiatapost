@@ -1,0 +1,4 @@
+# Log files (e.g. WordPress's debug.log) contain server paths and error details: never serve them.
+<FilesMatch "(?i)\.log$">
+	Require all denied
+</FilesMatch>

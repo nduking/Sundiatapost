@@ -1,14 +1,18 @@
 <?php
 /**
- * Theme footer – closes </body> and </html>.
+ * Site footer, shared by every page and post.
+ *
+ * @package sundiatapost
  */
 ?>
-<footer class="site-footer">
-	<div class="site-footer-inner">
-		<p><strong>Sovereignty Call</strong> — <em>Ideas That Govern</em></p>
-		<p>&copy; <?php echo date('Y'); ?> Sundiata Post. All rights reserved.</p>
-	</div>
-</footer>
+
+<?php get_template_part( 'template-parts/site-footer' ); ?>
+
+<?php if ( isset( $_GET['ap_payment'] ) && 'success' === $_GET['ap_payment'] && is_user_logged_in() ) : // Back from checkout: theme.js shows this as a toast. ?>
+	<div hidden data-sp-payment-success="<?php esc_attr_e( 'Payment successful. Your subscription is active.', 'sundiatapost' ); ?>"></div>
+<?php endif; ?>
+
+</div><!-- .sp-page -->
 
 <?php wp_footer(); ?>
 </body>

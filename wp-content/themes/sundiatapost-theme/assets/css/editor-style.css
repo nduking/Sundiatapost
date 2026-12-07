@@ -1,0 +1,82 @@
+/*
+ * Editor styles: the post editor previews articles in the theme's fonts and article styles
+ * (a lighter copy of the .sp-prose rules in style.css, section 11).
+ */
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  color: #3E4754;
+  background: #FFFFFF;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6,
+.editor-post-title__input,
+.wp-block-post-title {
+  font-family: "Bitter", Georgia, serif;
+  color: #0D3464;
+  font-weight: 700;
+  line-height: 1.25;
+}
+h1, .editor-post-title__input, .wp-block-post-title { font-size: 40px; }
+h2 { font-size: 28px; }
+h3 { font-size: 22px; font-weight: 600; }
+h4 { font-family: "Poppins", sans-serif; font-size: 18px; font-weight: 600; color: #131C28; }
+
+a { color: #0D3464; text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: #B12C1E; }
+
+blockquote, .wp-block-quote {
+  margin: 24px 0;
+  padding: 20px 24px;
+  background: #F1F4F9;
+  border-left: 4px solid #DC4B39;
+  font-family: "Bitter", Georgia, serif;
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+  color: #0D3464;
+}
+blockquote cite, .wp-block-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  color: #565F6D;
+}
+
+.wp-block-pullquote {
+  border-top: 3px solid #DC4B39;
+  border-bottom: 1px solid #DAE3F3;
+  padding: 24px 0;
+  text-align: center;
+}
+.wp-block-pullquote blockquote { background: none; border: 0; padding: 0; margin: 0; font-size: 24px; line-height: 34px; }
+
+figcaption, .wp-caption-text, .wp-element-caption {
+  font-family: "Spline Sans Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: #565F6D;
+}
+
+pre, .wp-block-code {
+  background: #081C36;
+  color: #D6E3FF;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+code { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 0.9em; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #DAE3F3; padding: 8px; text-align: left; }
+hr, .wp-block-separator { border: 0; border-top: 1px solid #DAE3F3; margin: 32px 0; }
+mark { background: #FFEDEA; color: inherit; }
+
+.alignleft { float: left; margin: 4px 24px 16px 0; }
+.alignright { float: right; margin: 4px 0 16px 24px; }
+.aligncenter { display: block; margin-left: auto; margin-right: auto; }
