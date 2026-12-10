@@ -43,7 +43,9 @@ $sp_featured = new WP_Query( array(
 			<p class="sp-hero__tagline t-balance"><?php echo esc_html( $sp_tagline ); ?></p>
 			<p class="sp-hero__copy t-body-md t-pretty"><?php echo esc_html( $sp_copy ); ?></p>
 			<div class="sp-hero__actions">
-				<a href="<?php echo esc_url( sp_pricing_url() ); ?>" class="sp-btn sp-btn--primary"><?php esc_html_e( 'Subscribe Now', 'sundiatapost' ); ?></a>
+				<?php if ( ! sp_user_is_subscriber() ) : // Readers with an active subscription don't need the prompt. ?>
+					<a href="<?php echo esc_url( sp_pricing_url() ); ?>" class="sp-btn sp-btn--primary"><?php esc_html_e( 'Subscribe Now', 'sundiatapost' ); ?></a>
+				<?php endif; ?>
 				<a href="#founding-100" class="sp-btn sp-btn--outline-dark"><?php esc_html_e( 'Join the Founding 100', 'sundiatapost' ); ?></a>
 			</div>
 		</div>

@@ -431,7 +431,8 @@ function sp_membership_email() {
 
 /**
  * Subscriber plan prices from the paywall plugin's settings, in the site's default currency.
- * Returns array( 'symbol' => '₦', 'monthly' => float|null, 'annually' => float|null ).
+ * Returns array( 'symbol' => '₦', 'monthly' => float|null, 'biannually' => float|null, 'annually' => float|null );
+ * null = that plan is switched off in the plugin.
  */
 function sp_plan_prices() {
 	// Geo-pricing (paywall plugin): Nigeria sees Naira, elsewhere US dollars; otherwise the site default.
@@ -444,7 +445,8 @@ function sp_plan_prices() {
 	$symbols  = array( 'NGN' => '₦', 'EUR' => '€', 'GBP' => '£' );
 	$is_ngn   = $currency === 'NGN';
 	$prices   = array( 'currency' => $currency, 'symbol' => isset( $symbols[ $currency ] ) ? $symbols[ $currency ] : '$' );
-	$defaults = array( 'monthly' => array( 9.99, 7999 ), 'annually' => array( 79.99, 59999 ) );
+	// Defaults match the plugin's own (USD, NGN).
+	$defaults = array( 'monthly' => array( 9.99, 7999 ), 'biannually' => array( 44.99, 35999 ), 'annually' => array( 79.99, 59999 ) );
 	foreach ( $defaults as $tier => $d ) {
 		$enabled = isset( $s[ 'b2c_enable_' . $tier ] ) ? (int) $s[ 'b2c_enable_' . $tier ] : 1;
 		$key     = ( $is_ngn ? 'b2c_ngn_price_' : 'b2c_price_' ) . $tier;

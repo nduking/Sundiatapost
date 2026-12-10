@@ -12,17 +12,13 @@
 
 get_header();
 
-$sp_prices      = sp_plan_prices();
-$sp_has_annual  = null !== $sp_prices['annually'];
-$sp_has_monthly = null !== $sp_prices['monthly'];
-$sp_default     = $sp_has_annual ? 'annually' : 'monthly';
-$sp_saving      = 0;
-if ( $sp_has_annual && $sp_has_monthly && $sp_prices['monthly'] > 0 ) {
-	$sp_saving = (int) floor( ( 1 - $sp_prices['annually'] / ( $sp_prices['monthly'] * 12 ) ) * 100 );
-}
-$sp_period = array(
-	'annually' => __( '/ year', 'sundiatapost' ),
-	'monthly'  => __( '/ month', 'sundiatapost' ),
+$sp_prices     = sp_plan_prices();
+$sp_has_annual = null !== $sp_prices['annually'];
+$sp_has_biann  = null !== $sp_prices['biannually'];
+$sp_default    = $sp_has_annual ? 'annually' : 'biannually';
+$sp_period     = array(
+	'annually'   => __( '/ year', 'sundiatapost' ),
+	'biannually' => __( '/ 6 months', 'sundiatapost' ),
 );
 
 $sp_user_id    = get_current_user_id();
@@ -44,17 +40,10 @@ $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_b
 			<h1 id="sp-subscribe-title" class="t-display t-balance"><?php esc_html_e( 'Choose Your Membership', 'sundiatapost' ); ?></h1>
 			<p class="sp-hero__copy t-body-lg t-pretty"><?php esc_html_e( 'Receive twelve rigorously researched editions annually on the 25th of each month and 18 December, beginning with the Maiden Edition on 25 January 2027.', 'sundiatapost' ); ?></p>
 
-			<?php if ( $sp_has_annual && $sp_has_monthly ) : ?>
+			<?php if ( $sp_has_annual && $sp_has_biann ) : ?>
 				<div class="sp-billing" role="tablist" aria-label="<?php esc_attr_e( 'Billing cycle', 'sundiatapost' ); ?>">
-					<button type="button" role="tab" aria-selected="true" data-sp-billing="annually">
-						<?php
-						echo esc_html( $sp_saving > 0
-							/* translators: %d: percent saved */
-							? sprintf( __( 'Annual (Save %d%%)', 'sundiatapost' ), $sp_saving )
-							: __( 'Annual', 'sundiatapost' ) );
-						?>
-					</button>
-					<button type="button" role="tab" aria-selected="false" data-sp-billing="monthly" tabindex="-1"><?php esc_html_e( 'Monthly', 'sundiatapost' ); ?></button>
+					<button type="button" role="tab" aria-selected="true" data-sp-billing="annually"><?php esc_html_e( 'Annual', 'sundiatapost' ); ?></button>
+					<button type="button" role="tab" aria-selected="false" data-sp-billing="biannually" tabindex="-1"><?php esc_html_e( 'Bi-annual', 'sundiatapost' ); ?></button>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -82,13 +71,13 @@ $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_b
 						<p class="t-body-md c-muted t-pretty"><?php esc_html_e( 'Full digital access to every monthly edition, policy briefing, and the complete archive.', 'sundiatapost' ); ?></p>
 					</header>
 
-					<?php if ( $sp_has_annual || $sp_has_monthly ) : ?>
+					<?php if ( $sp_has_annual || $sp_has_biann ) : ?>
 						<div class="sp-plan__price">
 							<span class="sp-plan__amount" data-sp-price
 								<?php if ( $sp_has_annual ) : ?>data-annually="<?php echo esc_attr( sp_format_price( $sp_prices['annually'], $sp_prices['symbol'] ) ); ?>"<?php endif; ?>
-								<?php if ( $sp_has_monthly ) : ?>data-monthly="<?php echo esc_attr( sp_format_price( $sp_prices['monthly'], $sp_prices['symbol'] ) ); ?>"<?php endif; ?>
+								<?php if ( $sp_has_biann ) : ?>data-biannually="<?php echo esc_attr( sp_format_price( $sp_prices['biannually'], $sp_prices['symbol'] ) ); ?>"<?php endif; ?>
 							><?php echo esc_html( sp_format_price( $sp_prices[ $sp_default ], $sp_prices['symbol'] ) ); ?></span>
-							<span class="t-mono-sm c-outline" data-sp-period data-annually="<?php echo esc_attr( $sp_period['annually'] ); ?>" data-monthly="<?php echo esc_attr( $sp_period['monthly'] ); ?>"><?php echo esc_html( $sp_period[ $sp_default ] ); ?></span>
+							<span class="t-mono-sm c-outline" data-sp-period data-annually="<?php echo esc_attr( $sp_period['annually'] ); ?>" data-biannually="<?php echo esc_attr( $sp_period['biannually'] ); ?>"><?php echo esc_html( $sp_period[ $sp_default ] ); ?></span>
 						</div>
 					<?php endif; ?>
 
