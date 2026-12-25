@@ -183,7 +183,7 @@ $sp_featured = new WP_Query( array(
 			<ul>
 				<li>Individual subscribers in Nigeria: &#8358;50,000</li>
 				<li>International individual subscribers: US$50</li>
-				<li>Nigerian institutional subscribers: &#8358;200,000</li>
+				<li>Nigerian institutional subscribers: &#8358;50,000 per seat</li>
 			</ul>
 		</div>
 		<?php if ( ! sp_user_is_subscriber() ) : ?>
