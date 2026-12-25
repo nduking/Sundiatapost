@@ -6,8 +6,9 @@
  * - "Homepage": show, hide and reorder the homepage sections, and edit every heading,
  *   paragraph and button label on them, with a live preview.
  *
- * Every default below is the wording and design the theme shipped with, so a site that
- * never opens the Customizer looks exactly as before.
+ * Every text default below is the theme's original wording. The design defaults are the
+ * original colours and fonts with a wide page (1440px) and spacious sections; style.css
+ * holds the standard 1280px / standard-spacing values, and sp_design_css() adds the rest.
  *
  * @package sundiatapost
  */
@@ -248,7 +249,7 @@ function sp_design_choices() {
 	return array(
 		'sp_page_width'      => array(
 			'label'   => __( 'Page width', 'sundiatapost' ),
-			'default' => '1280',
+			'default' => '1440',
 			'choices' => array(
 				'1080' => __( 'Narrow (1080px)', 'sundiatapost' ),
 				'1280' => __( 'Standard (1280px)', 'sundiatapost' ),
@@ -257,7 +258,7 @@ function sp_design_choices() {
 		),
 		'sp_section_spacing' => array(
 			'label'   => __( 'Space between sections', 'sundiatapost' ),
-			'default' => 'standard',
+			'default' => 'spacious',
 			'choices' => array(
 				'compact'  => __( 'Compact', 'sundiatapost' ),
 				'standard' => __( 'Standard', 'sundiatapost' ),
@@ -312,8 +313,8 @@ function sp_mix_color( $hex, $amount ) {
 }
 
 /**
- * CSS custom properties for the saved design. Only settings that differ from the
- * theme's defaults are written, so an untouched site keeps style.css exactly.
+ * CSS custom properties for the saved design. Only values that differ from style.css
+ * are written: by default that is the wide page and spacious section spacing.
  */
 function sp_design_css() {
 	$colors = sp_design_colors();
@@ -361,7 +362,7 @@ function sp_design_css() {
 	}
 
 	$presets = sp_design_presets();
-	$spacing = get_theme_mod( 'sp_section_spacing', 'standard' );
+	$spacing = get_theme_mod( 'sp_section_spacing', 'spacious' );
 	if ( 'standard' !== $spacing && isset( $presets['spacing'][ $spacing ] ) ) {
 		$vars['--sp-section-gap'] = $presets['spacing'][ $spacing ][0] . 'px';
 		$vars['--sp-section']     = $presets['spacing'][ $spacing ][1] . 'px';
@@ -382,7 +383,7 @@ function sp_design_css() {
 		$css .= '}';
 	}
 
-	$width = (string) get_theme_mod( 'sp_page_width', '1280' );
+	$width = (string) get_theme_mod( 'sp_page_width', '1440' );
 	if ( '1280' !== $width && in_array( $width, array( '1080', '1440' ), true ) ) {
 		$css .= '.sp-container{max-width:' . (int) $width . 'px;}';
 	}
