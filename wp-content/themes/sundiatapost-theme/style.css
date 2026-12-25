@@ -68,6 +68,9 @@ Tags:              blog, news, two-columns, right-sidebar, custom-logo, custom-m
   --sp-hero-gradient: linear-gradient(to bottom right, var(--sp-primary-20), var(--sp-navy), var(--sp-navy-deep));
 }
 
+/* Homepage: groups several sections into one editable block (see inc/customizer.php). */
+.sp-home-group { display: contents; }
+
 /* ==========================================================================
    2. Base
    ========================================================================== */
@@ -174,7 +177,7 @@ button { font: inherit; cursor: pointer; }
   .sp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.sp-section          { padding-block: var(--sp-xl); }
+.sp-section          { padding-block: var(--sp-section-gap, var(--sp-xl)); }
 .sp-section--first   { padding-top: var(--sp-section); }
 .sp-section--last    { padding-bottom: var(--sp-section-lg); }
 .sp-section--padded  { padding-block: var(--sp-section); }

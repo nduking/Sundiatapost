@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'SUNDIATAPOST_VERSION', '2.1.0' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
+require_once get_template_directory() . '/inc/customizer.php';
 
 if ( ! function_exists( 'sundiatapost_setup' ) ) :
 	/**
