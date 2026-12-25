@@ -48,7 +48,7 @@ $sp_msg    = isset( $_GET['ap_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['
 			<header class="sp-stack-xs">
 				<span class="sp-kicker"><?php esc_html_e( 'Subscriber Access', 'sundiatapost' ); ?></span>
 				<h1 class="t-headline-lg t-balance"><?php esc_html_e( 'Sign in to your account', 'sundiatapost' ); ?></h1>
-				<p class="t-body-md c-muted t-pretty"><?php esc_html_e( 'Access all twelve annual editions, archived essays, and Founding 100 briefings.', 'sundiatapost' ); ?></p>
+				<p class="t-body-md c-muted t-pretty"><?php esc_html_e( 'Access all twelve annual editions, archived essays, and Founding 150 briefings.', 'sundiatapost' ); ?></p>
 			</header>
 
 			<?php if ( $sp_error ) : ?>

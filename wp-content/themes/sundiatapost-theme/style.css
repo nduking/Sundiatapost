@@ -874,7 +874,7 @@ button { font: inherit; cursor: pointer; }
 .sp-auth__plugin .aeropaywall-btn-primary:hover { background: var(--sp-primary-20); }
 
 /* ==========================================================================
-   16. Homepage extras (Founding 100, FAQ) & generic pages
+   16. Homepage extras (Founding 150, FAQ) & generic pages
    ========================================================================== */
 .sp-founding .sp-founding__plugin { margin-top: var(--sp-lg); }
 .sp-faq p + p { margin-top: var(--sp-md); }

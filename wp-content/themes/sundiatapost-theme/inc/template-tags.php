@@ -291,7 +291,7 @@ function sp_nav_items() {
 	return array(
 		array( __( 'Home', 'sundiatapost' ), home_url( '/' ), $section === 'home' ),
 		array( __( 'Editions Archive', 'sundiatapost' ), sp_editions_url(), $section === 'editions' ),
-		array( __( 'Founding 100', 'sundiatapost' ), sp_founding_url(), false ),
+		array( __( 'Founding 150', 'sundiatapost' ), sp_founding_url(), false ),
 		// Pricing and the account link live in the header's account area (Sign up / Log in / My Account).
 	);
 }
@@ -406,7 +406,7 @@ function sp_content_is_truncated( $html ) {
 	return strpos( $html, 'presspaywall-truncated-wrapper' ) !== false || strpos( $html, 'aeropaywall-truncated-wrapper' ) !== false;
 }
 
-/** Founding 100 seats left, from the Sovereignty module (null if unavailable). */
+/** Founding 150 seats left, from the Sovereignty module (null if unavailable). */
 function sp_founding_seats_left() {
 	$main = sp_paywall_class();
 	if ( ! $main || ! method_exists( $main, 'get_instance' ) ) {
@@ -418,7 +418,7 @@ function sp_founding_seats_left() {
 			return null;
 		}
 		$class = get_class( $plugin->sovereignty );
-		$cap   = defined( $class . '::FOUNDING_CAP' ) ? (int) constant( $class . '::FOUNDING_CAP' ) : 100;
+		$cap   = defined( $class . '::FOUNDING_CAP' ) ? (int) constant( $class . '::FOUNDING_CAP' ) : 150;
 		return max( 0, $cap - count( (array) $plugin->sovereignty->get_founding_members( false ) ) );
 	}, null, 'founding seats' );
 }
@@ -461,7 +461,7 @@ function sp_format_price( $amount, $symbol ) {
 }
 
 /**
- * Customizer: membership desk email for Founding 100 seat requests.
+ * Customizer: membership desk email for Founding 150 seat requests.
  */
 function sp_customize_membership( $wp_customize ) {
 	$wp_customize->add_section( 'sundiatapost_sovereignty', array(
@@ -474,7 +474,7 @@ function sp_customize_membership( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'sundiatapost_membership_email', array(
 		'label'       => __( 'Membership desk email', 'sundiatapost' ),
-		'description' => __( 'Where "Join the Founding 100" seat requests are sent, and the address shown on the Contact Us and Advertisement pages. Defaults to the site admin email.', 'sundiatapost' ),
+		'description' => __( 'Where "Join the Founding 150" seat requests are sent, and the address shown on the Contact Us and Advertisement pages. Defaults to the site admin email.', 'sundiatapost' ),
 		'section'     => 'sundiatapost_sovereignty',
 		'type'        => 'email',
 	) );

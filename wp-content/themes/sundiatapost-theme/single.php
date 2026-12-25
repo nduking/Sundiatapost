@@ -124,7 +124,7 @@ while ( have_posts() ) :
 							<p class="t-body-md t-pretty"><?php esc_html_e( 'Sovereignty Call is a subscriber-only monthly journal. Subscribe to unlock this essay, every edition, and the full archive.', 'sundiatapost' ); ?></p>
 							<div class="sp-continue__actions">
 								<a href="<?php echo esc_url( sp_pricing_url() ); ?>" class="sp-btn sp-btn--primary"><?php esc_html_e( 'Subscribe Now', 'sundiatapost' ); ?></a>
-								<a href="<?php echo esc_url( sp_founding_url() ); ?>" class="sp-btn sp-btn--outline-dark"><?php esc_html_e( 'Join the Founding 100', 'sundiatapost' ); ?></a>
+								<a href="<?php echo esc_url( sp_founding_url() ); ?>" class="sp-btn sp-btn--outline-dark"><?php esc_html_e( 'Join the Founding 150', 'sundiatapost' ); ?></a>
 							</div>
 						</section>
 					<?php endif; ?>

@@ -26,8 +26,8 @@ $sp_subscribed = $sp_user_id && sp_user_is_subscriber( $sp_user_id );
 
 $sp_seats      = sp_founding_seats_left();
 $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_build_query( array(
-	'subject' => 'Founding 100 seat request',
-	'body'    => "Hello Sundiata Post membership desk,\n\nI would like to request a seat in the Sovereignty Call Founding 100.\n\nName:\nCountry:\nPreferred tier (Nigeria ₦40,000/yr or International \$50/yr):\n",
+	'subject' => 'Founding 150 seat request',
+	'body'    => "Hello Sundiata Post membership desk,\n\nI would like to request a seat in the Sovereignty Call Founding 150.\n\nName:\nCountry:\nPreferred tier (Nigeria ₦50,000/yr or International \$50/yr):\n",
 ), '', '&', PHP_QUERY_RFC3986 );
 ?>
 
@@ -97,7 +97,7 @@ $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_b
 				</footer>
 			</article>
 
-			<!-- Founding 100 -->
+			<!-- Founding 150 -->
 			<article class="sp-card sp-plan sp-plan--featured">
 				<div class="sp-stack-md">
 					<header class="sp-stack-xs">
@@ -106,20 +106,20 @@ $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_b
 							<span class="sp-badge" role="status">
 								<?php
 								echo esc_html( null === $sp_seats
-									? __( '100 Seats', 'sundiatapost' )
+									? __( '150 Seats', 'sundiatapost' )
 									/* translators: %d: seats left */
 									: ( $sp_seats > 0 ? sprintf( _n( '%d seat left', '%d seats left', $sp_seats, 'sundiatapost' ), $sp_seats ) : __( 'Cohort full', 'sundiatapost' ) ) );
 								?>
 							</span>
 						</div>
-						<h2 class="t-headline-md"><?php esc_html_e( 'The Founding 100', 'sundiatapost' ); ?></h2>
+						<h2 class="t-headline-md"><?php esc_html_e( 'The Founding 150', 'sundiatapost' ); ?></h2>
 						<p class="t-body-md c-muted t-pretty"><?php esc_html_e( 'For institutional leaders and patrons supporting independent African intellectual journalism from the first edition.', 'sundiatapost' ); ?></p>
 					</header>
 
 					<?php $sp_founding_usd = 'USD' === $sp_prices['currency']; ?>
 					<div class="sp-stack-xs">
 						<div class="sp-plan__price">
-							<span class="sp-plan__amount"><?php echo $sp_founding_usd ? '$50' : '&#8358;40,000'; ?></span>
+							<span class="sp-plan__amount"><?php echo $sp_founding_usd ? '$50' : '&#8358;50,000'; ?></span>
 							<span class="t-mono-sm c-outline"><?php echo esc_html( $sp_period['annually'] ); ?></span>
 						</div>
 						<span class="t-mono-sm sp-plan__note">
@@ -133,16 +133,16 @@ $sp_seat_mail  = 'mailto:' . antispambot( sp_membership_email() ) . '?' . http_b
 
 					<ul class="sp-plan__features t-body-md">
 						<li><?php echo sp_icon( 'check_circle' ); ?><span><?php esc_html_e( 'Everything in the Subscriber Edition', 'sundiatapost' ); ?></span></li>
-						<li><?php echo sp_icon( 'check_circle' ); ?><span><?php esc_html_e( 'Personalised Founding 100 certificate and unique membership number', 'sundiatapost' ); ?></span></li>
+						<li><?php echo sp_icon( 'check_circle' ); ?><span><?php esc_html_e( 'Personalised Founding 150 certificate and unique membership number', 'sundiatapost' ); ?></span></li>
 						<li><?php echo sp_icon( 'check_circle' ); ?><span><?php esc_html_e( 'Your rate protected for your first three years', 'sundiatapost' ); ?></span></li>
 					</ul>
 				</div>
 
 				<footer class="sp-stack-xs">
 					<?php if ( null !== $sp_seats && $sp_seats <= 0 ) : ?>
-						<span class="sp-btn sp-btn--navy sp-btn--block" aria-disabled="true" style="opacity:.6;cursor:default"><?php esc_html_e( 'All 100 seats are taken', 'sundiatapost' ); ?></span>
+						<span class="sp-btn sp-btn--navy sp-btn--block" aria-disabled="true" style="opacity:.6;cursor:default"><?php esc_html_e( 'All 150 seats are taken', 'sundiatapost' ); ?></span>
 					<?php else : ?>
-						<a href="<?php echo esc_url( $sp_seat_mail, array( 'mailto' ) ); ?>" class="sp-btn sp-btn--navy sp-btn--block"><?php esc_html_e( 'Join the Founding 100', 'sundiatapost' ); ?></a>
+						<a href="<?php echo esc_url( $sp_seat_mail, array( 'mailto' ) ); ?>" class="sp-btn sp-btn--navy sp-btn--block"><?php esc_html_e( 'Join the Founding 150', 'sundiatapost' ); ?></a>
 						<span class="t-mono-sm sp-plan__note" style="text-align:center"><?php esc_html_e( 'Seats are allocated by our membership desk — this opens an email request.', 'sundiatapost' ); ?></span>
 					<?php endif; ?>
 				</footer>
