@@ -446,7 +446,7 @@ function sp_plan_prices() {
 	$is_ngn   = $currency === 'NGN';
 	$prices   = array( 'currency' => $currency, 'symbol' => isset( $symbols[ $currency ] ) ? $symbols[ $currency ] : '$' );
 	// Defaults match the plugin's own (USD, NGN).
-	$defaults = array( 'monthly' => array( 9.99, 7999 ), 'biannually' => array( 44.99, 35999 ), 'annually' => array( 79.99, 59999 ) );
+	$defaults = array( 'monthly' => array( 9.99, 7999 ), 'biannually' => array( 44.99, 35999 ), 'annually' => array( 50, 50000 ) );
 	foreach ( $defaults as $tier => $d ) {
 		$enabled = isset( $s[ 'b2c_enable_' . $tier ] ) ? (int) $s[ 'b2c_enable_' . $tier ] : 1;
 		$key     = ( $is_ngn ? 'b2c_ngn_price_' : 'b2c_price_' ) . $tier;
